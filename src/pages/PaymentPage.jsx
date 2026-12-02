@@ -8,11 +8,15 @@ import {
 } from "lucide-react";
 import { useLocationName } from "../hooks/LocationContext";
 import Category from "../misc/CategoryNav";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { useQuery } from "@apollo/client/react";
+import { GET_LOCATIONS } from "../graphql/queries";
 
 const PaymentPage = () => {
   const { setLocation } = useLocationName();
   const [Icon, label] = Category["/payments"];
+  const [selectedCategoryLocation, setSelectedCategoryLocation] =
+    useState(null);
   useEffect(() => {
     setLocation({
       name: label,
@@ -20,6 +24,8 @@ const PaymentPage = () => {
     });
     return () => setLocation({ name: "", icon: null });
   }, [setLocation]);
+  const { data: locationsData, loading: locationLoading } =
+    useQuery(GET_LOCATIONS);
   return (
     <>
       <section className="pt-20 p-4 flex flex-col flex-wrap">
@@ -51,7 +57,23 @@ const PaymentPage = () => {
         </article>
         <section className="flex translate-y-10 md:ms-15 md:me-15 ">
           <article className="relative flex flex-col gap-5 w-full">
-            <section className="flex bg-white rounded-[0.3rem] p-4">
+            {locationsData?.locations.map((location) => (
+              <div
+                key={
+                  location.universities?.[0]?.name ||
+                  location.accomodations?.[0]?.name
+                }
+                className="flex-1"
+              >
+                {location.accomodations?.map((accomodation) => (
+                  <p key={accomodation.name}>{accomodation.name}</p>
+                ))}
+                {location.universities?.map((university) => (
+                  <p key={university.name}>{university.name}</p>
+                ))}
+              </div>
+            ))}
+            {/* <section className="flex bg-white rounded-[0.3rem] p-4">
               <div className="flex-1">
                 <p>DS 21</p>
                 <p>Różana 1</p>
@@ -90,7 +112,7 @@ const PaymentPage = () => {
                 <Check className="text-[green]" />
                 Rozliczono
               </div>
-            </section>
+            </section> */}
           </article>
         </section>
       </section>

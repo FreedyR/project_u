@@ -14,3 +14,16 @@ export const GET_COURSE_TYPES = gql`
     courseTypes
   }
 `;
+
+export const GET_LOCATIONS = gql`
+  query Locations {
+    locations {
+      accomodations {
+        name
+      }
+      universities {
+        name
+      }
+    }
+  }
+`;
