@@ -27,3 +27,16 @@ export const GET_LOCATIONS = gql`
     }
   }
 `;
+
+export const GET_ACCOMODATIONS = gql`
+  query Accomodations {
+    accomodations {
+      name
+      street
+      status {
+        date
+        status
+      }
+    }
+  }
+`;
