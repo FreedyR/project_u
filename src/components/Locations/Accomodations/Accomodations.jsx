@@ -3,7 +3,7 @@ import { useQuery } from "@apollo/client/react";
 import { GET_ACCOMODATIONS } from "../../../graphql/queries";
 import { useState } from "react";
 
-const Accomodations = ({ accomodations }) => {
+const Accomodations = () => {
   const [status, setStatus] = useState("Opłać");
   const [statusCode, setStatusCode] = useState(0);
   const statusIcon = {

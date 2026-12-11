@@ -15,22 +15,22 @@ export const GET_COURSE_TYPES = gql`
   }
 `;
 
-export const GET_LOCATIONS = gql`
-  query Locations {
-    locations {
-      accomodations {
-        name
-      }
-      universities {
-        name
+export const GET_ACCOMODATIONS = gql`
+  query Accomodations {
+    accomodations {
+      name
+      street
+      status {
+        date
+        status
       }
     }
   }
 `;
 
-export const GET_ACCOMODATIONS = gql`
-  query Accomodations {
-    accomodations {
+export const GET_UNIVERSITIES = gql`
+  query Universities {
+    universities {
       name
       street
       status {
